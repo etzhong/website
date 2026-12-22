@@ -12,23 +12,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div
-      className="flex flex-col items-start justify-start md:flex-row md:items-center md:justify-center md:space-x-6"
-    >
-      <div className="space-x-2 pb-8 pt-6 md:space-y-5">
-        <h1 className="text-6xl font-extrabold leading-9 tracking-tight  md:border-r-2 md:px-6 md:text-8xl md:leading-14">
-          404
-        </h1>
-      </div>
-      <div className="max-w-md">
-        <p className="mb-4 text-xl font-bold leading-normal md:text-2xl">
-          Whoops! This page does not exist
-        </p>
-        <Link href="/" className="underline">
-          Click me to return to civilization
-        </Link>
-      </div>
-    </div>
+    <section className="space-y-6">
+      <p className="text-sm text-zinc-500 dark:text-zinc-400">404</p>
+      <h1 className="text-5xl font-semibold tracking-tight">Page not found</h1>
+      <Link href="/" className="inline-block border-b">
+        ← Back home
+      </Link>
+    </section>
   );
 }
- 

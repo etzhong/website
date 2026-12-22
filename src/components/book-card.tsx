@@ -1,15 +1,12 @@
-import * as React from "react";
 import Image from "next/image";
 import type { Book } from "@/data/books";
 
 export function BookCard({
   book,
   className = "",
-  footer,
 }: {
   book: Book;
   className?: string;
-  footer?: React.ReactNode;
 }) {
   const Wrapper = book.link ? "a" : "div";
 
@@ -52,9 +49,7 @@ export function BookCard({
 
         {/* Body */}
         <div className="flex-1 space-y-2">
-          <h3 className="text-md font-semibold leading-snug">
-            {book.title}
-          </h3>
+          <h3 className="text-md font-semibold leading-snug">{book.title}</h3>
 
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             {book.author}
@@ -79,8 +74,6 @@ export function BookCard({
               ))}
             </div>
           ) : null}
-
-          {footer ? <div className="pt-1">{footer}</div> : null}
         </div>
       </div>
     </Wrapper>

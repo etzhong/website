@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { getAllBlogs, getBlogBySlug } from "@/lib/blogs";
-import Balancer from "react-wrap-balancer";
-import { Mdx } from "@/components/mdx";
+import Link from "next/link";
+import { getBlogBySlug } from "@/lib/blogs";
+import { BlogMarkdown } from "@/components/blog-markdown";
 import { siteMetadata } from "@/data/siteMetadata";
 import { notFound } from "next/navigation";
-import { formatDate } from "@/lib/utils";
+import { BlogDetails } from "@/components/blog-details";
+import { BlogFade } from "@/components/blog-fade";
 
 type BlogPageParams = Promise<{ slug: string }>;
 
-export async function generateStaticParams() {
-  const blogs = await getAllBlogs();
-  const paths = blogs.map((blog) => ({ slug: blog.slug }));
-
-  return paths;
-}
+export { getBlogParams as generateStaticParams } from "@/lib/blogs";
 
 export async function generateMetadata({
   params,
@@ -26,13 +22,12 @@ export async function generateMetadata({
     notFound();
   }
 
-  const ogImageUrl = new URL("/og", siteMetadata.siteUrl);
-  ogImageUrl.searchParams.set("title", blog.title);
-  const ogImage = ogImageUrl.toString();
+  const ogImage = `/blog/${encodeURIComponent(slug)}/og`;
 
   return {
     title: blog.title,
     description: blog.summary,
+    robots: { index: false, follow: false },
     openGraph: {
       title: blog.title,
       description: blog.summary,
@@ -69,16 +64,27 @@ export default async function Blog({ params }: { params: BlogPageParams }) {
   }
 
   return (
-    <section>
-      <h1 className="text-2xl font-bold tracking-tighter">
-        <Balancer>{blog.title}</Balancer>
-      </h1>
-      <div className="mb-8 mt-2 flex items-center justify-between text-sm text-neutral-600 dark:text-neutral-400">
-        <p>
-          {formatDate(blog.publishedAt)} - {blog.readingTime.text}
-        </p>
-      </div>
-      <Mdx source={blog.content} />
+    <section className="min-w-0 pb-8">
+      <Link
+        href="/blog"
+        className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"
+      >
+        ← Blog
+      </Link>
+      <BlogFade
+        as="h1"
+        className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+      >
+        {blog.title}
+      </BlogFade>
+      <BlogFade
+        as="p"
+        delay={0.08}
+        className="mt-4 mb-8 border-b border-zinc-200 pb-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
+      >
+        <BlogDetails blog={blog} />
+      </BlogFade>
+      <BlogMarkdown source={blog.content} />
     </section>
   );
 }

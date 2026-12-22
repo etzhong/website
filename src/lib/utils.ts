@@ -7,6 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export const formatDate = (date: string, locale = "en-US") => {
   const options: Intl.DateTimeFormatOptions = {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",

@@ -84,7 +84,7 @@ export default function RootLayout({
         {ENV.ADSENSE_CLIENT_ID && (
           <GoogleAdsense pId={ENV.ADSENSE_CLIENT_ID} />
         )}
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

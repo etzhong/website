@@ -9,6 +9,27 @@ This is my personal website, blog, and portfolio built using:
 
 Original inspiration + template credit to [Adarsha Acharya](https://github.com/adarshaacharya)
 
+## Editing the site
+
+Edit the Markdown files in `src/content`. Next.js renders them at build time.
+
+- In `home.md`, use a `#` heading for the greeting and separate paragraphs with blank lines. The first paragraph also supplies the site description.
+- In `pondering.md`, put the introduction under the `#` heading. Start each question with `##` and put its context below. A line containing `---` separates the closing message.
+- For a blog post, add a file such as `blog/my-post.md`. The filename gives it the URL `/blog/my-post` and the blog index updates automatically. Use a leading `#` heading or supply a title in the optional front matter.
+
+```md
+---
+title: "My post"
+publishedAt: "2026-12-20"
+summary: "A short description for the blog index."
+---
+
+Write the post here.
+```
+
+Use `draft: true` in the front matter to preview a post only in development.
+The blog and posts are unlisted and request no indexing. Anyone with the URL can read a published post. Any files pushed to a public repository are public, including drafts.
+
 ## Quick start
 
 Use Node.js 22.21+ (22.x) and pnpm 8.11.0.
