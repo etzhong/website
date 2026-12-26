@@ -2,28 +2,36 @@ import {
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
+  MailIcon,
   XIcon,
 } from "../components/icons";
 
-export const SOCIALS = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/erictzhong",
-    icon: LinkedInIcon,
-  },
-  {
-    label: "X",
-    href: "https://x.com/etzhong",
-    icon: XIcon,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/etzhong",
-    icon: GitHubIcon,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/etzhong_",
-    icon: InstagramIcon,
-  },
-];
+const email = {
+  label: "Email Eric",
+  href: "mailto:eric@erictzhong.com",
+  icon: MailIcon,
+  target: "_self",
+};
+const linkedin = {
+  label: "Follow on LinkedIn",
+  href: "https://linkedin.com/in/erictzhong",
+  icon: LinkedInIcon,
+};
+const x = {
+  label: "Follow on X",
+  href: "https://x.com/etzhong",
+  icon: XIcon,
+};
+const github = {
+  label: "Follow on GitHub",
+  href: "https://github.com/etzhong",
+  icon: GitHubIcon,
+};
+const instagram = {
+  label: "Follow on Instagram",
+  href: "https://www.instagram.com/etzhong_",
+  icon: InstagramIcon,
+};
+
+export const CONTACTS = [email, linkedin, github];
+export const SOCIALS = [email, linkedin, x, github, instagram];

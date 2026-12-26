@@ -1,5 +1,4 @@
 // @ts-check
-const { fontFamily } = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -11,9 +10,6 @@ module.exports = {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ["var(--font-space-grotesk)", ...fontFamily.sans],
-      },
       typography: {
         quoteless: {
           css: {

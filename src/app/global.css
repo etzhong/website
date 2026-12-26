@@ -1,8 +1,67 @@
 @import "tailwindcss";
 @config "../../tailwind.config.js";
 
-@media print, (scripting: none) {
-  [data-blog-fade] {
+@media screen {
+  .intro-name {
+    color: #1762a6;
+    text-shadow:
+      0 0 5px #73baff55,
+      0 0 15px #318fff45;
+  }
+
+  .dark .intro-name {
+    color: var(--signal, #73baff);
+    text-shadow:
+      0 0 3px #73baff66,
+      0 0 8px #398aff80,
+      0 0 18px #207eff55;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fade-lift, 18px));
+  }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Show server-rendered content if the client bundle never loads. */
+  @keyframes show-content {
+    to {
+      opacity: 1;
+    }
+  }
+
+  main {
+    --fade-fallback: show-content 0s 1s forwards;
+  }
+
+  [data-observing-fades] {
+    --fade-fallback: none;
+  }
+
+  [data-fade]:not([data-revealed]) {
+    opacity: 0;
+    animation: var(--fade-fallback);
+  }
+
+  [data-revealed="item"],
+  [data-revealed="scroll"] {
+    animation: fade-in 550ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  [data-revealed="item"] {
+    animation-delay: calc(var(--fade-step) * 80ms);
+  }
+
+  [data-revealed="scroll"] {
+    --fade-lift: 10px;
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.33, 0.1, 0.36, 1);
+  }
+
+  :is([data-fade], [data-revealed]):focus-within {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -78,8 +137,7 @@ pre::-webkit-scrollbar {
 }
 
 pre {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
 }
 
 .prose table {

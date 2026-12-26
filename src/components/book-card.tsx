@@ -1,13 +1,7 @@
 import Image from "next/image";
 import type { Book } from "@/data/books";
 
-export function BookCard({
-  book,
-  className = "",
-}: {
-  book: Book;
-  className?: string;
-}) {
+export function BookCard({ book }: { book: Book }) {
   const Wrapper = book.link ? "a" : "div";
 
   return (
@@ -15,53 +9,63 @@ export function BookCard({
       href={book.link}
       target={book.link ? "_blank" : undefined}
       rel={book.link ? "noopener noreferrer" : undefined}
-      className={`
-        group block h-full rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60
-        p-6 md:p-7 transition-all duration-300 ease-out
-        hover:scale-[1.05] hover:-translate-y-1
-        hover:shadow-[0_0_40px_rgba(255,255,255,0.25)] dark:hover:shadow-[0_0_40px_rgba(255,255,255,0.15)]
-        hover:ring-1 hover:ring-white/40 dark:hover:ring-white/30
-        hover:border-white/60 dark:hover:border-white/40
-        hover:brightness-[1.06]
-        ${className}
-      `}
+      className="
+        group relative isolate -mx-3 grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-3 py-5
+        sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-2 sm:py-6
+        before:pointer-events-none before:absolute before:inset-x-0 before:-inset-y-px
+        before:-z-10 before:rounded-xl before:border before:border-blue-400/35
+        before:bg-blue-500/[0.06] before:shadow-[0_0_20px_#2387ff1f] before:opacity-0
+        motion-safe:before:transition-opacity motion-safe:before:duration-200
+        hover:before:opacity-100 focus-visible:before:opacity-100
+        outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#1762a6] dark:focus-visible:outline-[#73baff]
+      "
     >
-      <div className="flex items-start gap-6">
-        {/* Cover */}
-        <div className="relative h-36 w-24 shrink-0 overflow-hidden rounded-md">
-          {book.cover ? (
-            <Image
-              src={book.cover}
-              alt={`${book.title} cover`}
-              fill
-              sizes="128px"
-              className="
-                object-cover transform-gpu transition-all duration-300
-                group-hover:brightness-[1.08] group-hover:contrast-[1.05]
-              "
-            />
-          ) : (
-            <div className="grid h-full w-full place-items-center text-xs text-zinc-500 dark:text-zinc-400">
-              no cover
-            </div>
-          )}
-        </div>
+      <div className="relative h-24 sm:row-span-2 sm:h-28">
+        {book.cover ? (
+          <Image
+            src={book.cover}
+            alt=""
+            fill
+            unoptimized
+            className="
+              object-contain object-left
+              motion-safe:transition-[scale,filter] motion-safe:duration-200
+              motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105
+              group-hover:drop-shadow-[0_0_10px_#2285ff80] group-focus-visible:drop-shadow-[0_0_10px_#2285ff80]
+            "
+          />
+        ) : (
+          <div className="flex h-full items-center text-xs text-zinc-500 dark:text-zinc-400">
+            no cover
+          </div>
+        )}
+      </div>
 
-        {/* Body */}
-        <div className="flex-1 space-y-2">
-          <h3 className="text-md font-semibold leading-snug">{book.title}</h3>
+      <div className="sm:self-end">
+        <h3
+          className="
+            text-base sm:text-lg
+            leading-snug font-semibold text-pretty transition-colors
+            group-hover:text-shadow-[0_0_12px_var(--glow)] group-focus-visible:text-shadow-[0_0_12px_var(--glow)]
+            group-hover:text-[#1762a6] group-focus-visible:text-[#1762a6]
+            dark:group-hover:text-[#73baff] dark:group-focus-visible:text-[#73baff]
+          "
+        >
+          {book.title}
+        </h3>
+        <p className="mt-1 text-sm text-pretty text-zinc-600 dark:text-zinc-400">
+          {book.author}
+          {book.year && <span className="opacity-60"> · {book.year}</span>}
+        </p>
+      </div>
 
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            {book.author}
-            {book.year && <span className="opacity-60"> · {book.year}</span>}
-          </p>
-
+      {book.notes || book.tags?.length ? (
+        <div className="col-span-full space-y-2 sm:col-start-2 sm:self-start">
           {book.notes && (
-            <p className="text-sm text-zinc-700 dark:text-zinc-300">
+            <p className="text-[0.9375rem] leading-relaxed text-pretty text-zinc-700 dark:text-zinc-300">
               {book.notes}
             </p>
           )}
-
           {book.tags?.length ? (
             <div className="flex flex-wrap gap-2">
               {book.tags.map((t) => (
@@ -75,7 +79,7 @@ export function BookCard({
             </div>
           ) : null}
         </div>
-      </div>
+      ) : null}
     </Wrapper>
   );
 }

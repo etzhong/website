@@ -8,11 +8,7 @@ export default function HomePage() {
     <Home
       title={title}
       paragraphs={paragraphs.map((source, index) => (
-        <InlineMarkdown
-          key={index}
-          source={source}
-          linkClassName="border-b inline-block"
-        />
+        <InlineMarkdown key={index} source={source} />
       ))}
     />
   );

@@ -17,6 +17,8 @@ export function getHome() {
   return {
     title: heading.slice(2),
     paragraphs,
-    description: paragraphs[0].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+    description: paragraphs[0]
+      .replace(/\n/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
   };
 }

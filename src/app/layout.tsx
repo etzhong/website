@@ -1,7 +1,8 @@
 import "./global.css";
+import "./circuit.css";
+import { CircuitBoard } from "@/components/circuit-board";
 import type { Metadata } from "next";
-import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "next-themes";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Space_Grotesk } from "next/font/google";
@@ -15,7 +16,6 @@ import { Analytics } from "@vercel/analytics/next";
 const space_grotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-space-grotesk",
 });
 
 export const metadata: Metadata = {
@@ -61,10 +61,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <Head />
       <body
-        className={cn(
-          "mx-auto min-h-screen max-w-3xl antialiased dark:bg-zinc-950 dark:text-gray-100",
-          space_grotesk.className,
-        )}
+        className={`mx-auto min-h-screen max-w-3xl antialiased dark:bg-zinc-950 dark:text-gray-100 ${space_grotesk.className}`}
       >
         <ThemeProvider
           attribute="class"
@@ -72,7 +69,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="mx-4  px-2 md:px-0 lg:mx-auto flex flex-col justify-between min-h-screen">
+          <CircuitBoard />
+          <main className="relative mx-4 px-2 md:px-0 lg:mx-auto flex flex-col justify-between min-h-screen">
             <Header />
             {children}
             <Footer />
@@ -81,9 +79,7 @@ export default function RootLayout({
         {ENV.GOOGLE_ANALYTICS_ID && (
           <GoogleAnalytics gaId={ENV.GOOGLE_ANALYTICS_ID} />
         )}
-        {ENV.ADSENSE_CLIENT_ID && (
-          <GoogleAdsense pId={ENV.ADSENSE_CLIENT_ID} />
-        )}
+        {ENV.ADSENSE_CLIENT_ID && <GoogleAdsense pId={ENV.ADSENSE_CLIENT_ID} />}
         {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>

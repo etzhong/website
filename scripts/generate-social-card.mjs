@@ -8,26 +8,8 @@ const assets = new URL("../public/_static/", import.meta.url);
 const [headshot, font, chipLogo] = await Promise.all([
   readFile(new URL("headshot.jpg", assets)),
   readFile(new URL("fonts/SpaceGrotesk-Regular.ttf", assets)),
-  readFile(new URL("favicons/chip-icon-100x100.png", assets)),
+  readFile(new URL("favicons/favicon.svg", assets)),
 ]);
-
-// Tint the chip white, enlarge its center, and trim the outer transparent padding.
-const whiteChipLogo = Buffer.from(
-  `
-  <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="2 2 96 96">
-    <defs>
-      <filter id="white-chip" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" />
-      </filter>
-      <mask id="chip-core" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-        <rect width="100" height="100" fill="white" />
-        <rect x="28" y="32" width="44" height="36" fill="black" />
-      </mask>
-    </defs>
-    <image width="100" height="100" href="data:image/png;base64,${chipLogo.toString("base64")}" filter="url(#white-chip)" mask="url(#chip-core)" />
-  </svg>
-`,
-).toString("base64");
 
 // Keep this card aligned with the homepage's portrait, font, and dark palette.
 const card = h(
@@ -60,7 +42,7 @@ const card = h(
       style: { borderRadius: "50%", objectFit: "cover" },
     }),
     h("img", {
-      src: `data:image/svg+xml;base64,${whiteChipLogo}`,
+      src: `data:image/svg+xml;base64,${chipLogo.toString("base64")}`,
       width: chipSize,
       height: chipSize,
       alt: "Chip logo",

@@ -18,6 +18,12 @@ export default function Head() {
         sizes="16x16"
         href="/_static/favicons/favicon-16x16.png"
       />
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        sizes="any"
+        href="/_static/favicons/favicon.svg"
+      />
       <link rel="manifest" href="/_static/favicons/site.webmanifest" />
       <meta name="msapplication-TileColor" content="#000000" />
       <meta

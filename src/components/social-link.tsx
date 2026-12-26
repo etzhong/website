@@ -1,39 +1,27 @@
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import React from "react";
+import type { ComponentType, SVGProps } from "react";
 
-export type Props = React.ComponentProps<typeof Link> & {
-  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+type Props = {
+  label: string;
+  href: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  target?: string;
 };
 
 export function SocialLink({
-  className,
+  label,
   href,
-  children,
   icon: Icon,
   target = "_blank",
-  ...props
 }: Props) {
   return (
-    <div
-      className={cn(
-        className,
-        "flex items-center justify-center rounded-xl",
-        "transition-all duration-300 ease-out",
-        "hover:scale-[1.1] hover:-translate-y-[2px]",
-        "hover:shadow-[0_0_75px_rgba(255,255,255,0.55)] dark:hover:shadow-[0_0_75px_rgba(255,255,255,0.4)]",
-        "hover:brightness-[1.12]",
-      )}
+    <a
+      className="social"
+      aria-label={label}
+      href={href}
+      target={target}
+      rel="noopener noreferrer"
     >
-      <Link
-        {...props}
-        href={href}
-        target={target}
-        className="group flex text-sm font-medium transition-all duration-300 ease-out"
-      >
-        <Icon className="h-6 w-6 flex-none fill-zinc-500 transition-transform duration-300 group-hover:scale-125 group-hover:fill-white" />
-        {children && <span className="ml-4">{children}</span>}
-      </Link>
-    </div>
+      <Icon className="size-6 fill-current" />
+    </a>
   );
 }

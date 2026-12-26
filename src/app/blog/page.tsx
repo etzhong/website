@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogCard } from "@/components/blog-card";
-import { BlogFade } from "@/components/blog-fade";
+import { BlogSection } from "@/components/blog-fade";
 import { siteMetadata } from "@/data/siteMetadata";
 import { getAllBlogs } from "@/lib/blogs";
 
@@ -32,26 +32,22 @@ export default async function Blog() {
   const blogs = await getAllBlogs();
 
   return (
-    <section className="flex-1 space-y-8">
-      <BlogFade as="h1" className="text-5xl font-semibold tracking-tight">
+    <BlogSection className="flex-1 space-y-8">
+      <h1 data-fade className="text-5xl font-semibold tracking-tight">
         Blog
-      </BlogFade>
+      </h1>
       <ul className="space-y-6">
-        {blogs.map((blog, index) => (
-          <BlogFade
-            as="li"
-            key={blog.slug}
-            delay={Math.min((index + 1) * 0.08, 0.3)}
-          >
+        {blogs.map((blog) => (
+          <li data-fade key={blog.slug}>
             <Link
               href={`/blog/${encodeURIComponent(blog.slug)}`}
               className="group block rounded-2xl"
             >
               <BlogCard blog={blog} />
             </Link>
-          </BlogFade>
+          </li>
         ))}
       </ul>
-    </section>
+    </BlogSection>
   );
 }

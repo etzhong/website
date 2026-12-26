@@ -2,71 +2,61 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutGroup, motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useLayoutEffect, useRef } from "react";
 
-const navItems = {
-  "/": { name: "home" },
-  "/bookshelf": { name: "bookshelf" },
-  "/pondering": { name: "pondering" },
-};
+const pages = ["home", "resume", "bookshelf", "pondering"];
 
 export function Header() {
-  const pathname = usePathname() || "/";
+  const pathname = usePathname();
+  const nav = useRef<HTMLElement>(null);
+  const signal = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const menu = nav.current!;
+    const bar = signal.current!;
+    const link = menu.querySelector<HTMLElement>('[aria-current="page"]');
+    bar.hidden = !link;
+    if (!link) return;
+
+    const align = () => {
+      const inset = parseFloat(getComputedStyle(link).paddingLeft);
+      bar.style.left = `${link.offsetLeft + inset}px`;
+      bar.style.right = `${menu.clientWidth - link.offsetLeft - link.offsetWidth + inset}px`;
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(menu);
+    observer.observe(link, { box: "border-box" });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
-    <header className="mb-10 mt-10 tracking-tight">
-      <div className="lg:sticky lg:top-20">
-        <LayoutGroup>
-          <nav
-            className="relative scroll-pr-6 px-0 pb-0 overflow-hidden"
-            id="nav"
-          >
-            <div className="flex w-full flex-row items-center justify-between">
-              <div className="flex flex-row space-x-2">
-                {Object.entries(navItems).map(([path, { name }]) => {
-                  const isActive = path === pathname;
-                  return (
-                    <Link
-                      key={path}
-                      href={path}
-                      aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "group flex align-middle transition-colors",
-                        isActive
-                          ? "text-neutral-900 dark:text-neutral-100"
-                          : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200",
-                      )}
-                    >
-                      <span className="relative px-2 py-1">
-                        <span className="relative inline-block transition-transform duration-200 group-hover:scale-[1.03]">
-                          {name}
-                          {isActive ? (
-                            <motion.span
-                              layoutId="nav-underline"
-                              className="
-                                absolute left-0 right-0 -bottom-1
-                                h-[2px] rounded-full
-                                bg-white/80 dark:bg-white/60
-                                shadow-[0_0_20px_rgba(255,255,255,0.9)]
-                              "
-                              transition={{
-                                type: "spring",
-                                stiffness: 350,
-                                damping: 30,
-                              }}
-                            />
-                          ) : null}
-                        </span>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          </nav>
-        </LayoutGroup>
-      </div>
+    <header className="site-header my-10 tracking-tight">
+      <nav
+        ref={nav}
+        aria-label="Main"
+        className="relative flex w-fit gap-2 max-[390px]:gap-1 max-[360px]:text-sm"
+      >
+        {pages.map((name) => {
+          const href = name === "home" ? "/" : `/${name}`;
+          return (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              className="px-2 py-1 max-[390px]:px-1 text-neutral-500 dark:text-[#a1a1aa] aria-[current=page]:text-neutral-900 dark:aria-[current=page]:text-[#f5f5f5]"
+            >
+              {name}
+            </Link>
+          );
+        })}
+        <span
+          ref={signal}
+          hidden
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-0.5 h-[2px] rounded-full bg-[var(--signal)] shadow-[0_0_4px_#4ca7ff99,0_0_11px_#1283ff66]"
+        />
+      </nav>
     </header>
   );
 }

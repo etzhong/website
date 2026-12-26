@@ -13,8 +13,9 @@ Original inspiration + template credit to [Adarsha Acharya](https://github.com/a
 
 Edit the Markdown files in `src/content`. Next.js renders them at build time.
 
-- In `home.md`, use a `#` heading for the greeting and separate paragraphs with blank lines. The first paragraph also supplies the site description.
-- In `pondering.md`, put the introduction under the `#` heading. Start each question with `##` and put its context below. A line containing `---` separates the closing message.
+- In `home.md`, use a `#` heading for the greeting and separate paragraphs with blank lines. A single line break adds breathing room on mobile. The first paragraph also supplies the site description.
+- Edit `resume.md` for the web résumé. The front matter groups roles under each organization. Put logos in `public/logos` and edit the skills below the front matter. The Download PDF button opens the separate Google Drive document through `/resume.pdf`. Replace that document to update the PDF, or change the file ID in `src/lib/resume.ts` if using a new file.
+- In `pondering.md`, put the introduction under the `#` heading. Start each question with `##` and put its context below. An optional `{#slug}` at the end of the question gives it a stable link at `/pondering#slug`. A line containing `---` separates the closing message.
 - For a blog post, add a file such as `blog/my-post.md`. The filename gives it the URL `/blog/my-post` and the blog index updates automatically. Use a leading `#` heading or supply a title in the optional front matter.
 
 ```md

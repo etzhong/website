@@ -5,7 +5,7 @@ import { BlogMarkdown } from "@/components/blog-markdown";
 import { siteMetadata } from "@/data/siteMetadata";
 import { notFound } from "next/navigation";
 import { BlogDetails } from "@/components/blog-details";
-import { BlogFade } from "@/components/blog-fade";
+import { BlogSection } from "@/components/blog-fade";
 
 type BlogPageParams = Promise<{ slug: string }>;
 
@@ -64,27 +64,26 @@ export default async function Blog({ params }: { params: BlogPageParams }) {
   }
 
   return (
-    <section className="min-w-0 pb-8">
+    <BlogSection className="min-w-0 pb-8">
       <Link
         href="/blog"
         className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"
       >
         ← Blog
       </Link>
-      <BlogFade
-        as="h1"
+      <h1
+        data-fade
         className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
       >
         {blog.title}
-      </BlogFade>
-      <BlogFade
-        as="p"
-        delay={0.08}
+      </h1>
+      <p
+        data-fade
         className="mt-4 mb-8 border-b border-zinc-200 pb-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
       >
         <BlogDetails blog={blog} />
-      </BlogFade>
+      </p>
       <BlogMarkdown source={blog.content} />
-    </section>
+    </BlogSection>
   );
 }

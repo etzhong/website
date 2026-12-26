@@ -4,7 +4,6 @@ import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { BlogFade } from "@/components/blog-fade";
 
 function CustomLink(props: { href: string; children: React.ReactNode }) {
   const { href, ...rest } = props;
@@ -49,14 +48,14 @@ export async function BlogMarkdown({ source }: { source: string }) {
     },
     components: {
       a: CustomLink,
-      h1: (props) => <BlogFade as="h1" {...props} />,
-      h2: (props) => <BlogFade as="h2" {...props} />,
-      h3: (props) => <BlogFade as="h3" {...props} />,
-      h4: (props) => <BlogFade as="h4" {...props} />,
-      h5: (props) => <BlogFade as="h5" {...props} />,
-      h6: (props) => <BlogFade as="h6" {...props} />,
-      p: (props) => <BlogFade as="p" {...props} />,
-      li: (props) => <BlogFade as="li" {...props} />,
+      h1: (props) => <h1 {...props} data-fade />,
+      h2: (props) => <h2 {...props} data-fade />,
+      h3: (props) => <h3 {...props} data-fade />,
+      h4: (props) => <h4 {...props} data-fade />,
+      h5: (props) => <h5 {...props} data-fade />,
+      h6: (props) => <h6 {...props} data-fade />,
+      p: (props) => <p {...props} data-fade />,
+      li: (props) => <li {...props} data-fade />,
     },
   });
 
