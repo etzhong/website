@@ -8,21 +8,9 @@ export default function Head() {
       />
       <link
         rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href="/_static/favicons/favicon-32x32.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href="/_static/favicons/favicon-16x16.png"
-      />
-      <link
-        rel="icon"
         type="image/svg+xml"
         sizes="any"
-        href="/_static/favicons/favicon.svg"
+        href="/_static/favicons/favicon.svg?v=2"
       />
       <link rel="manifest" href="/_static/favicons/site.webmanifest" />
       <meta name="msapplication-TileColor" content="#000000" />
