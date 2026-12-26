@@ -1,7 +1,12 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import type { Metadata } from "next";
 import { InlineMarkdown } from "@/components/inline-markdown";
 import { Questions } from "@/components/questions";
+
+export const metadata: Metadata = {
+  title: "Pondering",
+};
 
 export default async function PonderingPage() {
   const source = await readFile(

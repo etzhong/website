@@ -1,5 +1,5 @@
 ---
-intro: A brief resume of where I've been. Check out the PDF for all the fun ATS-friendly details.
+intro: A brief resume of where I've been and what I do. Check out the PDF for all the fun ATS-friendly details.
 experience:
   - name: NVIDIA
     url: https://www.nvidia.com/en-us/

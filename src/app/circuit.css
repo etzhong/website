@@ -133,7 +133,8 @@ a:focus-visible,
   }
 }
 .portrait img {
-  border-radius: inherit;
+  transform-origin: 20% bottom;
+  transform: scale(1.03);
   transition: filter 0.25s;
 }
 .portrait::after {

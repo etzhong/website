@@ -3,7 +3,7 @@
   --detail: #52525b;
   --rule: #d4d4d8;
   --intro: #3f3f46;
-  --gutter: 4.5rem;
+  --gutter: 5.5rem;
   --title-line: 1.75rem;
 }
 :global(.dark) .pondering {
@@ -14,7 +14,6 @@
 }
 .pondering p {
   line-height: 1.625;
-  text-wrap: pretty;
 }
 .pondering section p {
   color: var(--intro);
@@ -36,7 +35,6 @@
   font-weight: 550;
   line-height: var(--title-line);
   letter-spacing: -0.015em;
-  text-wrap: balance;
 }
 .index {
   display: flex;

@@ -32,7 +32,7 @@ export function Questions({
           <li id={id} data-fade key={id ?? question}>
             <h2>
               <span className={styles.index} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
+                0x{index.toString(16).padStart(2, "0")}
                 <svg
                   width="32"
                   height="14"

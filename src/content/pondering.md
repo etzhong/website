@@ -24,7 +24,8 @@ In the few years since ChatGPT released, AI has completely disrupted education a
 
 ## As a young adult, how can we have it all: love, friends, family, and a career we're proud of? {#life-and-career}
 
-Borrowing [this question](https://steviesteveee.substack.com/p/love-friends-family-and-a-career) from my friend Steve. Something I'm really trying to figure out in my 20s.
+Borrowing [this question](https://steviesteveee.substack.com/p/love-friends-family-and-a-career) from my friend Steve.\
+Something I'm really trying to figure out in my 20s.
 
 ---
 

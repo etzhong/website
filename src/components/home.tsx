@@ -23,15 +23,17 @@ export function Home({
           className="portrait block h-32 w-32 rounded-full mb-5"
           disabled
         >
-          <Image
-            src={headshot}
-            width={256}
-            height={256}
-            alt="Eric Zhong"
-            unoptimized
-            priority
-            className="h-full w-full object-cover"
-          />
+          <span className="block h-full overflow-hidden rounded-full">
+            <Image
+              src={headshot}
+              width={256}
+              height={256}
+              alt="Eric Zhong"
+              unoptimized
+              priority
+              className="h-full w-full object-cover"
+            />
+          </span>
         </button>
       </div>
 

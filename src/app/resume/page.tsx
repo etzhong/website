@@ -32,7 +32,7 @@ export default async function ResumePage() {
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Download PDF (opens in a new tab)"
+          aria-label="View PDF (opens in a new tab)"
         >
           <svg
             aria-hidden="true"
@@ -47,7 +47,7 @@ export default async function ResumePage() {
           >
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
           </svg>
-          Download PDF
+          View PDF
         </a>
       </div>
       <div data-fade className={`socials ${styles.contacts}`}>
