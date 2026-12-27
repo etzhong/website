@@ -268,22 +268,10 @@ a:focus-visible,
     font-size: 2.125rem;
   }
 }
-@media (min-width: 768px) {
-  .bio p {
-    max-width: 46rem;
-    line-height: 1.625;
-    text-wrap: pretty;
-  }
-}
-@media (max-width: 767px) {
-  .bio p {
-    line-height: 1.65;
-    text-wrap: pretty;
-  }
-  .bio .continuation {
-    display: block;
-    margin-top: 0.75rem;
-  }
+.bio p {
+  max-width: 46rem;
+  line-height: 1.625;
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: reduce) {
